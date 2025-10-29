@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Rotating Assignment</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 2em; }
+    button { padding: 8px 16px; margin-top: 1em; }
+  </style>
+</head>
+<body>
+  <h2>Rotating Assignment</h2>
+  <p>Current person on duty: <strong id="current"></strong></p>
+  <button id="next">Rotate to Next</button>
+
+  <script>
+    const members = ["Alex", "Jordan", "Taylor", "Morgan"];
+    let lastIndex = localStorage.getItem("lastIndex");
+
+    if (lastIndex === null) {
+      lastIndex = -1; // start before first person
+    } else {
+      lastIndex = parseInt(lastIndex);
+    }
+
+    function updateDisplay() {
+      const current = members[(lastIndex + 1) % members.length];
+      document.getElementById("current").textContent = current;
+    }
+
+    document.getElementById("next").addEventListener("click", () => {
+      lastIndex = (lastIndex + 1) % members.length;
+      localStorage.setItem("lastIndex", lastIndex);
+      updateDisplay();
+    });
+
+    updateDisplay();
+  </script>
+</body>
+</html>
